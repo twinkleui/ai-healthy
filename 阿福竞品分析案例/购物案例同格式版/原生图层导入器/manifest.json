@@ -1,0 +1,15 @@
+{
+  "name": "阿福分析 · 购物案例同格式",
+  "id": "1784362050982716",
+  "api": "1.0.0",
+  "main": "code.js",
+  "editorType": [
+    "figma"
+  ],
+  "documentAccess": "dynamic-page",
+  "networkAccess": {
+    "allowedDomains": [
+      "none"
+    ]
+  }
+}

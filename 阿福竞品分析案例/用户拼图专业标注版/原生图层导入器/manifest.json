@@ -1,0 +1,15 @@
+{
+  "name": "阿福分析 · 用户拼图专业标注",
+  "id": "1784362050982717",
+  "api": "1.0.0",
+  "main": "code.js",
+  "editorType": [
+    "figma"
+  ],
+  "documentAccess": "dynamic-page",
+  "networkAccess": {
+    "allowedDomains": [
+      "none"
+    ]
+  }
+}
