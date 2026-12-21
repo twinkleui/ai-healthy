@@ -1,0 +1,15 @@
+{
+  "name": "京东健康｜6张竞品分析导入",
+  "id": "jdhealth-competitive-analysis-local-20261118",
+  "api": "1.0.0",
+  "main": "code.js",
+  "editorType": [
+    "figma"
+  ],
+  "documentAccess": "dynamic-page",
+  "networkAccess": {
+    "allowedDomains": [
+      "none"
+    ]
+  }
+}
