@@ -1,0 +1,15 @@
+{
+  "name": "讯飞晓医｜8张竞品分析导入",
+  "id": "xiaoyi-competitive-analysis-local-20261118",
+  "api": "1.0.0",
+  "main": "code.js",
+  "editorType": [
+    "figma"
+  ],
+  "documentAccess": "dynamic-page",
+  "networkAccess": {
+    "allowedDomains": [
+      "none"
+    ]
+  }
+}
