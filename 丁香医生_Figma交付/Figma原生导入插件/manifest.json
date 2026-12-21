@@ -1,0 +1,15 @@
+{
+  "name": "丁香医生｜5张竞品分析导入",
+  "id": "dxyhealth-competitive-analysis-local-20261119",
+  "api": "1.0.0",
+  "main": "code.js",
+  "editorType": [
+    "figma"
+  ],
+  "documentAccess": "dynamic-page",
+  "networkAccess": {
+    "allowedDomains": [
+      "none"
+    ]
+  }
+}
