@@ -1,0 +1,79 @@
+{
+  "coverage": "35/35，一图一次",
+  "original_hashes": "全部一致",
+  "text_nodes": 780,
+  "boards": [
+    {
+      "file": "01-AI咨询与任务切换.svg",
+      "screenshots": 3,
+      "editable_text_nodes": 67,
+      "size": [
+        "1680",
+        "3600"
+      ]
+    },
+    {
+      "file": "02-健康档案与资料管理.svg",
+      "screenshots": 6,
+      "editable_text_nodes": 132,
+      "size": [
+        "1680",
+        "6690"
+      ]
+    },
+    {
+      "file": "03-健康自测与评估发现.svg",
+      "screenshots": 3,
+      "editable_text_nodes": 69,
+      "size": [
+        "1680",
+        "3600"
+      ]
+    },
+    {
+      "file": "04-家人邀请与共同管理.svg",
+      "screenshots": 3,
+      "editable_text_nodes": 70,
+      "size": [
+        "1680",
+        "3600"
+      ]
+    },
+    {
+      "file": "05-健康服务与用药管理.svg",
+      "screenshots": 5,
+      "editable_text_nodes": 111,
+      "size": [
+        "1680",
+        "5660"
+      ]
+    },
+    {
+      "file": "06-健康计划与结果解锁.svg",
+      "screenshots": 3,
+      "editable_text_nodes": 71,
+      "size": [
+        "1680",
+        "3600"
+      ]
+    },
+    {
+      "file": "07-会员权益与购买信息.svg",
+      "screenshots": 10,
+      "editable_text_nodes": 211,
+      "size": [
+        "1680",
+        "10810"
+      ]
+    },
+    {
+      "file": "08-个人中心与智能体.svg",
+      "screenshots": 2,
+      "editable_text_nodes": 49,
+      "size": [
+        "1680",
+        "2570"
+      ]
+    }
+  ]
+}
