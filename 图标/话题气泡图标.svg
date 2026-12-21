@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" role="img" aria-labelledby="icon-title">
+  <title id="icon-title">话题气泡</title>
+  <defs>
+    <linearGradient id="cap-gradient" x1="0" y1="5.5" x2="0" y2="21.5" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#28A579"/>
+      <stop offset="0.62" stop-color="#43CFA0"/>
+      <stop offset="1" stop-color="#43CFA0" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <path id="bubble-fill" fill="#FCFDFC" d="
+    M32.1 5.5 C43 5.5 52.9 12.1 56.7 22
+    C57.9 25.1 58.5 28.4 58.5 31.8
+    C58.5 46.7 46.8 58.5 32 58.5
+    C26.7 58.5 22.4 57.3 18.2 55.3
+    C15.8 54.2 13.4 54.2 10.2 54.6
+    C9.5 54.7 8.9 54.2 9 53.4
+    C9.3 50.4 8.9 47.7 7.6 44.6
+    C5.8 40.7 5.1 36.7 5.1 31.8
+    C5.1 28.3 5.7 25 7 22
+    C11.1 12.1 21 5.5 32.1 5.5 Z"/>
+  <path id="bubble-cap" fill="url(#cap-gradient)" d="
+    M32.1 5.5 C43 5.5 52.9 12.1 56.7 22 H7
+    C11.1 12.1 21 5.5 32.1 5.5 Z"/>
+  <path id="bubble-outline" fill="none" stroke="#222824" stroke-width="3.1" stroke-linejoin="round" d="
+    M32.1 5.5 C43 5.5 52.9 12.1 56.7 22
+    C57.9 25.1 58.5 28.4 58.5 31.8
+    C58.5 46.7 46.8 58.5 32 58.5
+    C26.7 58.5 22.4 57.3 18.2 55.3
+    C15.8 54.2 13.4 54.2 10.2 54.6
+    C9.5 54.7 8.9 54.2 9 53.4
+    C9.3 50.4 8.9 47.7 7.6 44.6
+    C5.8 40.7 5.1 36.7 5.1 31.8
+    C5.1 28.3 5.7 25 7 22
+    C11.1 12.1 21 5.5 32.1 5.5 Z"/>
+  <path id="hashtag" fill="none" stroke="#222824" stroke-width="3.5" stroke-linecap="round" d="
+    M29.3 20.4 L24.9 39.8 M37.5 20.4 L33.1 39.8
+    M21.6 26.6 H42 M20.6 34.2 H41"/>
+</svg>

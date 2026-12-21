@@ -1,0 +1,18 @@
+{
+  "date": "2026-11-21",
+  "scope": "讯飞晓医低保真交互系统 + 共享组件 + 六张视觉草案",
+  "figmaFile": "https://www.figma.com/design/X1J0iXV6asZw92MrCnLHss",
+  "figmaState": "仅空文件；Starter MCP额度阻止写入",
+  "sessionId": "e6318206-bfdb-468c-b55a-d01832a84a97",
+  "components": [
+    "Button",
+    "TextArea",
+    "SearchField",
+    "TopBar",
+    "HistoryCard",
+    "AnswerSection/TopicCard",
+    "Composer",
+    "EmptyState"
+  ],
+  "nativeFigmaNodesCreated": 0
+}

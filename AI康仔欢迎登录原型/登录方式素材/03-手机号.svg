@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="44" height="44" viewBox="0 0 44 44" role="img">
+  <title>手机号</title>
+  <circle cx="22" cy="22" r="21.5" fill="#EEE8FA" stroke="#DBD0F2"/>
+  <rect x="14.35" y="10.25" width="15.3" height="23.5" rx="3.45" fill="none" stroke="#5340BF" stroke-width="2"/>
+  <path d="M20.1 13.6h3.8m-3.9 16.9h4" fill="none" stroke="#5340BF" stroke-width="1.55" stroke-linecap="round"/>
+</svg>

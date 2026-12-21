@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AI 康仔 · 问诊交互原型</title>
+<link rel="stylesheet" href="style.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<div class="phone">
+ <div class="content">
+  <header class="hero">
+   <div class="status" aria-hidden="true"><span>9:41</span><i></i><span>◔ 100% ▰</span></div>
+   <button id="restart" class="back" type="button" aria-label="回到开始">‹</button>
+   <div class="greeting"><h1>Hi~我是AI康仔！</h1><p>京东健康推出的智能健康管家，健康问题问我就行。</p></div>
+   <img src="kangzai.png" width="196" height="196" alt="">
+  </header>
+  <main>
+   <div class="cards">
+    <section class="mini" aria-labelledby="facts-title">
+     <header><span class="card-icon"><img src="record.svg" alt=""></span><h2 id="facts-title">你已提供</h2><button class="round" id="facts-button" aria-label="查看已提供信息" disabled>↗</button></header>
+     <div class="mini-body" id="facts"></div>
+    </section>
+    <section class="mini" aria-labelledby="questions-title">
+     <header><span class="card-icon"><img src="search.svg" alt=""></span><h2 id="questions-title">进一步追问</h2><button class="round" id="questions-button" aria-label="查看补充详情" disabled>↗</button><span class="round" id="question-mark" aria-hidden="true" hidden>?</span></header>
+     <div class="mini-body" id="questions"></div>
+    </section>
+   </div>
+   <section id="prompts" class="prompts">
+    <h2>猜你想问</h2>
+    <button id="example"># 肚子突然痛该怎样缓解？</button>
+    <button id="followup-example">演示：补充晚饭后打嗝</button>
+   </section>
+   <article id="reply" class="reply" aria-labelledby="reply-title" hidden>
+    <header><h2 id="reply-title">康仔回复</h2><span id="reply-status" role="status"></span></header>
+    <p id="receipt" class="receipt" role="status" hidden></p>
+    <p id="summary" class="summary"></p>
+    <p id="priority" class="priority" hidden></p>
+    <div id="reply-body" hidden></div>
+    <button id="expand" type="button" class="text-button" aria-expanded="false" aria-controls="reply-body">展开完整回复 <span aria-hidden="true">⌄</span></button>
+   </article>
+  </main>
+ </div>
+ <form id="composer" class="composer">
+  <div class="entry"><label id="composer-label" for="input">描述你的情况</label><textarea id="input" maxlength="360" rows="1" placeholder="比如，午饭后开始腹痛"></textarea></div>
+  <button id="cancel-edit" class="text-button" type="button" hidden>取消</button>
+  <button id="send" type="submit" aria-label="发送" disabled>✓</button>
+ </form>
+</div>
+<dialog id="details" aria-labelledby="detail-title">
+ <div class="sheet"><header><h2 id="detail-title"></h2><button id="close" aria-label="关闭详情">×</button></header><div id="detail-content"></div></div>
+</dialog>
+</body>
+</html>

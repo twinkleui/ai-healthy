@@ -1,0 +1,14 @@
+Figma 原生交付
+
+源文件：AI问诊体验优化｜课程作业.fig
+设计链接：https://www.figma.com/design/kpCfq5ChYmHggWK4is8XIF/
+原型链接：https://www.figma.com/proto/kpCfq5ChYmHggWK4is8XIF/?page-id=1%3A2668&node-id=1-2777&starting-point-node-id=1%3A2777
+
+已在 Figma 桌面端生成五个设计页面，含六个低保真主画板及补充状态、原生组件库、视觉规范、对应视觉草案。文字为 PingFang SC 原生文字图层，页面使用组件实例和自动布局；无整屏图像填充。
+生成统计：低保真页 428 个文字图层、135 个组件实例；组件库首次生成 26 个主组件，后增 2 个窄发送组件。低保真及视觉草案各写入 108 条原型动作。
+已实际打开 Figma 原型，走通预设输入、发送和回答框架。其余连线已写入，尚未逐一在 Figma 预览检查。
+
+模拟限制：固定问题、固定追问与头痛/牙齿两组搜索；不支持任意文字输入或真实 AI。返回采用 Back 动作，滚动恢复表现仍待完整检查。真人验证未开展。
+
+保存状态：首版 .fig 已导出并验证为 Figma ZIP 容器，包含 canvas.fig、thumbnail.png、meta.json。画布又修复了窄发送按钮文字和状态栏位置；Mac 在最后保存前锁定，最新局部修复尚未导出。解锁后需再保存本地副本。
+最新画布截图：预览/Figma原生六页画布.png

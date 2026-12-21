@@ -1,0 +1,1099 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <meta name="theme-color" content="#f5f4f7">
+  <title>手机健康双卡</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --brand: #7e7dff;
+      --ink: #191821;
+      --quiet: #504b65;
+      --chat: #f5f4f7;
+      --shell: #7063ce;
+      --paper: #fff;
+      --line: #e8e4f1;
+      --focus: #4b44bb;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    body { margin: 0; background: #eae9ee; color: var(--ink); }
+    button, textarea { font: inherit; }
+    button { cursor: pointer; }
+    button:disabled { cursor: wait; }
+    :focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+
+    .phone {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: end;
+      min-block-size: 100svh;
+      margin: auto;
+      padding: env(safe-area-inset-top) max(12px, env(safe-area-inset-right))
+        max(14px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
+      background: var(--chat);
+    }
+
+    .phone.journey {
+      justify-content: start;
+      gap: 16px;
+      background: linear-gradient(180deg, #dfdcfb, #f1f0f8 33%, #f6f5f8);
+    }
+    .journey-head { inline-size: min(100%, 400px); margin-inline: auto; padding: 23px 3px 0; }
+    .journey-topline { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-block-size: 44px; }
+    .journey-state { padding: 5px 9px; border-radius: 999px; background: #fff9; color: #483b9b; font-size: 12px; font-weight: 650; }
+    .journey-reset { min-block-size: 44px; padding: 0 6px; border: 0; background: transparent; color: #51459b; font-size: 12px; }
+    .journey-head h1 { margin: 3px 0 5px; color: #39307b; font-size: 28px; line-height: 1.16; letter-spacing: -.035em; }
+    .journey-intro { margin: 0; color: var(--quiet); font-size: 13px; line-height: 1.5; }
+    .journey .message { margin-block-end: 12px; }
+    .phase-card { display: flex; flex-direction: column; justify-content: center; align-items: start; gap: 8px; padding: 15px 12px; border-radius: 25px; background: var(--paper); }
+    .phase-card strong { font-size: 15px; }
+    .phase-card span { color: var(--quiet); font-size: 12px; line-height: 1.55; }
+    .journey[data-phase="draft"] .cards .expand,
+    .journey[data-phase="preparing"] .cards .expand,
+    .journey[data-phase="draft"] .cards .card-body,
+    .journey[data-phase="preparing"] .cards .card-body { display: none; }
+    .composer { display: grid; grid-template-columns: minmax(0, 1fr) 44px; align-items: end; gap: 6px 8px; inline-size: min(100%, 400px); margin: auto auto 0; padding: 12px; border: 1px solid var(--line); border-radius: 23px; background: var(--paper); box-shadow: 0 6px 16px rgb(47 38 105 / .08); }
+    .composer label { grid-column: 1 / -1; color: #4d417f; font-size: 12px; font-weight: 650; }
+    .composer textarea { min-inline-size: 0; min-block-size: 48px; padding: 4px; border: 0; border-radius: 7px; background: transparent; color: var(--ink); font-size: 16px; line-height: 1.45; resize: none; }
+    .journey[data-phase="draft"] .composer textarea { min-block-size: 100px; }
+    .send { display: grid; place-items: center; inline-size: 44px; block-size: 44px; padding: 0; border: 0; border-radius: 50%; background: #685adb; color: #fff; font-size: 21px; font-weight: 700; }
+    .send:disabled { background: #e6e1f8; color: #766a9f; cursor: default; }
+    .device { display: none; }
+    .conversation { inline-size: min(100%, 400px); margin-inline: auto; }
+
+    .message {
+      display: -webkit-box;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 3;
+      overflow: hidden;
+      overflow-wrap: anywhere;
+      inline-size: fit-content;
+      max-inline-size: 84%;
+      margin: 0 0 14px auto;
+      padding: 11px 13px;
+      border: 1px solid var(--line);
+      border-radius: 17px 17px 5px 17px;
+      background: var(--paper);
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    .cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+
+    .card {
+      --card-height: 229px;
+      display: grid;
+      grid-template-rows: 47px minmax(0, 1fr);
+      block-size: var(--card-height);
+      min-inline-size: 0;
+      border-radius: 26px;
+      background: var(--shell);
+      box-shadow: 0 7px 15px rgb(47 38 105 / .13);
+    }
+
+    .card-head {
+      display: grid;
+      grid-template-columns: 36px minmax(0, 1fr) 36px;
+      align-items: center;
+      padding-inline: 9px;
+    }
+
+    .card-head h2 {
+      margin: 0;
+      text-align: center;
+      color: #fff;
+      font-size: 15px;
+      font-weight: 750;
+      line-height: 1.2;
+    }
+
+    .badge, .expand-glyph {
+      display: grid;
+      place-items: center;
+      inline-size: 32px;
+      block-size: 32px;
+      border-radius: 50%;
+      background: var(--paper);
+      color: #4b438a;
+      font-size: 14px;
+      line-height: 1;
+    }
+
+    .badge-note::before {
+      content: "";
+      inline-size: 9px;
+      block-size: 12px;
+      border: 1.25px solid currentColor;
+      border-radius: 2px;
+      background: linear-gradient(currentColor, currentColor) center 4px / 4px 1px no-repeat,
+        linear-gradient(currentColor, currentColor) center 7px / 4px 1px no-repeat;
+    }
+
+    .badge-question { font-size: 15px; font-weight: 650; }
+    .expand { display: grid; place-items: center; inline-size: 44px; block-size: 44px; margin-inline: -4px; padding: 0; border: 0; background: transparent; }
+    .expand-glyph { background: var(--brand); color: #fff; font-weight: 750; }
+    .mic-button { flex: 0 0 44px; }
+    .mic-icon { position: relative; display: block; inline-size: 14px; block-size: 16px; }
+    .mic-icon::before {
+      content: "";
+      position: absolute;
+      inset: 0 4px auto;
+      block-size: 10px;
+      border-radius: 5px;
+      background: currentColor;
+    }
+    .mic-icon::after {
+      content: "";
+      position: absolute;
+      inset: 6px 0 2px;
+      border: 1.5px solid currentColor;
+      border-top: 0;
+      border-radius: 0 0 7px 7px;
+    }
+    .mic-icon i { position: absolute; inset: auto 6px 0; block-size: 3px; background: currentColor; }
+
+    .card-body {
+      display: grid;
+      grid-template-rows: minmax(0, 1fr) 44px;
+      gap: 7px;
+      padding: 10px 10px 9px;
+      border-radius: 25px;
+      background: var(--paper);
+    }
+
+    .card-copy { min-block-size: 0; overflow: auto; overflow-wrap: anywhere; }
+    .summary-card.is-expanded { align-self: start; block-size: auto; min-block-size: calc(var(--card-height) + 20px); }
+    .summary-body { grid-template-rows: minmax(0, 1fr); padding: 12px 10px 8px; }
+    .summary-body.has-more { grid-template-rows: minmax(0, 1fr) 44px; gap: 0; }
+    .facts { margin: 0; padding: 0; list-style: none; counter-reset: facts; font-size: 14px; line-height: 1.4; }
+    .facts li { display: grid; grid-template-columns: 19px minmax(0, 1fr); align-items: baseline; gap: 5px; padding-block: 5px; counter-increment: facts; }
+    .facts li::before { content: counter(facts); display: grid; place-items: center; block-size: 19px; border-radius: 50%; background: #ddd6ff; color: #433780; font-size: 11px; font-weight: 750; }
+    .facts li > span { min-inline-size: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .summary-card:not(.is-expanded) .has-more .facts li:last-child { opacity: .54; }
+    .is-expanded .facts li > span { overflow: visible; white-space: normal; }
+    .is-expanded .card-copy { overflow: visible; }
+    .summary-more[aria-expanded="true"]::before { rotate: 225deg; translate: 0 3px; }
+    .fact-highlight { border-radius: 3px; background: linear-gradient(transparent 54%, #c7bdff 54% 91%, transparent 91%); color: inherit; font-size: 1.09em; font-weight: 650; }
+    .summary-more { display: grid; place-items: center; justify-self: center; inline-size: 44px; min-block-size: 44px; padding: 0; border: 0; background: transparent; color: #594bc8; }
+    .summary-more::before { content: ""; inline-size: 11px; block-size: 11px; border: solid currentColor; border-width: 0 3px 3px 0; rotate: 45deg; translate: 0 -3px; }
+    .empty, .answer { margin: 0; color: var(--quiet); font-size: 12px; line-height: 1.4; }
+
+    .follow-body { gap: 6px; padding-block: 6px; }
+    .question-row { display: flex; justify-content: space-between; align-items: baseline; gap: 4px; margin-block-end: 3px; }
+    .question { margin: 0; font-size: 16px; font-weight: 700; line-height: 19px; }
+    .progress { display: flex; flex: none; align-items: center; gap: 5px; }
+    .progress-dot { inline-size: 5px; block-size: 5px; border-radius: 50%; background: #c5bbff; }
+    .progress-dot.current { inline-size: 8px; block-size: 8px; background: var(--brand); }
+    .footer-progress { position: absolute; inset-inline-start: 50%; translate: -50% 0; pointer-events: none; }
+    .sr-only { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+    .choices { display: flex; flex-wrap: wrap; gap: 4px; }
+    .choices--four { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .choice {
+      flex: 1 1 44px;
+      min-inline-size: 44px;
+      min-block-size: 44px;
+      padding: 2px 3px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: #f1f0f7;
+      color: var(--ink);
+      font-size: 12px;
+      line-height: 1.18;
+      overflow-wrap: anywhere;
+      text-wrap: balance;
+    }
+
+    .choice[aria-pressed="true"] { border-color: #7063ce; background: #d2c9ff; color: #2f225e; font-weight: 700; }
+    .follow-body.is-body-map { grid-template-rows: minmax(0, 1fr); }
+    .body-map-area { position: relative; }
+    .body-figure { position: absolute; inset: 0 auto auto 0; width: 66px; height: 132px; pointer-events: none; }
+    .choices--body-map { position: relative; display: grid; gap: 0; }
+    .choices--body-map .choice {
+      display: grid;
+      grid-template-columns: 66px minmax(0, 1fr);
+      align-items: center;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      text-align: start;
+    }
+    .choices--body-map .choice:focus-visible { outline-offset: -2px; }
+    .zone-marker {
+      position: relative;
+      justify-self: center;
+      inline-size: 16px;
+      block-size: 16px;
+      border: 2px solid #6457dc;
+      border-radius: 50%;
+      background: radial-gradient(circle, var(--brand) 0 3px, var(--paper) 3px);
+    }
+    .zone-marker::after {
+      content: "";
+      position: absolute;
+      inset-block-start: 5px;
+      inset-inline-start: 100%;
+      inline-size: 27px;
+      border-block-start: 1px solid #b4a8ec;
+    }
+    .zone-label {
+      justify-self: start;
+      padding: 5px 6px;
+      border-radius: 7px;
+      background: #f3efff;
+      color: #342a87;
+      font-weight: 650;
+    }
+    .choices--body-map .choice:first-child > span { translate: 0 10px; }
+    .choices--body-map .choice[aria-pressed="true"] .zone-marker { background: #6457dc; }
+    .choices--body-map .choice[aria-pressed="true"] .zone-label { background: #e4ddff; }
+    .answer:not(:empty) { margin-block-start: 5px; }
+    .review-link { min-block-size: 44px; padding: 0; border: 0; background: transparent; color: #473cb4; font-size: 13px; font-weight: 650; }
+    .note-preview { overflow: hidden; margin: 0; color: var(--quiet); font-size: 12px; line-height: 1.4; text-overflow: ellipsis; white-space: nowrap; }
+    .follow-actions { position: relative; display: flex; align-items: center; gap: 5px; }
+    .follow-actions .pill { flex: 1; min-inline-size: 0; padding-inline: 4px; }
+    .follow-actions .mic-button { margin: 0 0 0 auto; }
+    .previous { flex: 0 0 44px; block-size: 44px; border: 0; border-radius: 50%; background: var(--chat); color: var(--ink); font-size: 22px; line-height: 1; }
+    .pill { display: grid; place-items: center; min-block-size: 44px; padding: 5px 11px; border: 0; border-radius: 999px; background: #171619; color: #fff; font-size: 13px; font-weight: 650; }
+    .secondary { background: #ebe7ff; color: #29205f; }
+    .pill:disabled { background: #e8e5ed; color: #625b70; cursor: default; }
+    button:active:not(:disabled) { transform: scale(.97); }
+
+    dialog {
+      position: fixed;
+      inset: auto 0 0;
+      inline-size: min(100%, 400px);
+      max-block-size: min(82svh, 540px);
+      margin: 0 auto;
+      padding: 18px 18px max(18px, env(safe-area-inset-bottom));
+      border: 1px solid var(--line);
+      border-radius: 24px 24px 0 0;
+      background: var(--paper);
+      color: var(--ink);
+      overflow-wrap: anywhere;
+    }
+
+    dialog::backdrop { background: rgb(25 24 33 / .35); }
+    .sheet-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-block-end: 12px; }
+    .sheet-head h2 { margin: 0; font-size: 19px; }
+    .close { inline-size: 44px; block-size: 44px; border: 0; border-radius: 50%; background: var(--chat); color: var(--ink); font-size: 22px; }
+    .sheet-copy { margin: 0 0 12px; font-size: 14px; line-height: 1.55; white-space: pre-wrap; }
+    .sheet-list { margin: 0; padding-inline-start: 1.4em; font-size: 15px; line-height: 1.65; }
+    .sheet-action { inline-size: 100%; margin-block-start: 12px; }
+    .detail-heading { margin: 0 0 5px; color: var(--quiet); font-size: 13px; }
+    .extra-heading { margin: 16px 0 4px; font-size: 14px; }
+    .editor { display: grid; gap: 10px; }
+    .editor label, .status { font-size: 13px; line-height: 1.4; }
+    .status { margin: 0; color: var(--quiet); }
+    .is-listening { background: #e5dfff; color: #302580; }
+    .editor textarea { inline-size: 100%; min-block-size: 100px; padding: 10px; resize: vertical; border: 1px solid #c9c3da; border-radius: 12px; background: var(--paper); color: var(--ink); font-size: 16px; }
+
+    @media (max-height: 470px) {
+      #edit, #details { max-block-size: calc(100svh - 12px); }
+    }
+
+    @media (max-width: 379px) {
+      .cards { gap: 8px; }
+      .card { --card-height: 266px; }
+      .card-head { grid-template-columns: 31px minmax(0, 1fr) 31px; }
+      .card-head h2 { font-size: 13px; }
+      .progress { gap: 3px; }
+      .progress-dot { inline-size: 4px; block-size: 4px; }
+      .progress-dot.current { inline-size: 7px; block-size: 7px; }
+      .badge, .expand-glyph { inline-size: 28px; block-size: 28px; }
+      .expand { margin-inline: -7px; }
+    }
+
+    @media (min-width: 520px) {
+      body { padding: 28px; }
+      .phone { inline-size: 420px; min-block-size: min(800px, calc(100svh - 56px)); padding: 82px 14px 26px; border: 7px solid #1c1b20; border-radius: 43px; box-shadow: 0 18px 40px rgb(31 25 48 / .13); }
+      .device { display: block; position: absolute; pointer-events: none; }
+      .clock { inset: 25px auto auto 22px; font-size: 13px; font-weight: 700; }
+      .camera { inset: 10px 0 auto; margin-inline: auto; inline-size: 95px; block-size: 27px; border-radius: 999px; background: #1c1b20; }
+      .indicator { inset: auto 0 7px; margin-inline: auto; inline-size: 105px; block-size: 4px; border-radius: 999px; background: #bbb7c5; }
+      dialog { inset: 0; inline-size: 378px; margin: auto; padding: 18px; border-radius: 22px; }
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      button { transition: opacity 140ms ease, transform 140ms ease; }
+    }
+    @media (hover: hover) { button:hover:not(:disabled) { opacity: .82; } }
+  </style>
+</head>
+<body>
+  <main class="phone" aria-label="健康对话">
+    <span class="device clock" aria-hidden="true">9:41</span>
+    <span class="device camera" aria-hidden="true"></span>
+    <header class="journey-head" id="journey-head" hidden>
+      <div class="journey-topline">
+        <span class="journey-state" id="journey-state" role="status"></span>
+        <button class="journey-reset" id="journey-reset" type="button" hidden>重新演示</button>
+      </div>
+      <h1>AI 康仔</h1>
+      <p class="journey-intro" id="journey-intro"></p>
+    </header>
+    <div class="conversation">
+      <p class="message" id="source" hidden></p>
+      <div class="cards">
+        <section class="card summary-card" id="summary-card" aria-labelledby="summary-title">
+          <header class="card-head">
+            <span class="badge badge-note" aria-hidden="true"></span>
+            <h2 id="summary-title">你已提供</h2>
+            <button class="expand" type="button" id="expand-summary" aria-label="查看及修改健康记录" aria-haspopup="dialog"><span class="expand-glyph" aria-hidden="true">↗</span></button>
+          </header>
+          <div class="phase-card" id="waiting-summary" hidden>
+            <strong id="waiting-summary-title"></strong>
+            <span id="waiting-summary-copy"></span>
+          </div>
+          <div class="card-body summary-body" id="summary-body">
+            <div class="card-copy">
+              <ol class="facts" id="facts" role="list"></ol>
+              <p class="empty" id="empty">还没有你的具体描述</p>
+            </div>
+            <button class="summary-more" type="button" id="summary-more" aria-label="在卡片内展开摘要" aria-expanded="false" aria-controls="facts" hidden></button>
+          </div>
+        </section>
+        <section class="card" aria-labelledby="question-title">
+          <header class="card-head">
+            <span class="badge badge-question" id="question-badge" aria-hidden="true">?</span>
+            <h2 id="question-title">可以补充</h2>
+            <button class="expand" type="button" id="expand-question" aria-label="展开补充问题"><span class="expand-glyph" aria-hidden="true">↗</span></button>
+            <button class="expand mic-button" type="button" id="question-mic" aria-label="用语音回答本题" hidden><span class="expand-glyph" aria-hidden="true"><span class="mic-icon"><i></i></span></span></button>
+          </header>
+          <div class="phase-card" id="waiting-follow" hidden>
+            <strong id="waiting-follow-title"></strong>
+            <span id="waiting-follow-copy"></span>
+          </div>
+          <div class="card-body follow-body" id="follow-body">
+            <div class="card-copy">
+              <div class="question-row">
+                <h3 class="question" id="question" tabindex="-1" aria-describedby="progress"></h3>
+                <span class="progress" id="progress"></span>
+              </div>
+              <div class="body-map-area">
+                <canvas class="body-figure" id="body-figure" width="132" height="264" aria-hidden="true" hidden></canvas>
+                <div class="choices" id="choices" role="group" aria-labelledby="question"></div>
+              </div>
+              <p class="answer" id="answer" role="status"></p>
+              <button class="review-link" type="button" id="review-answers" hidden></button>
+              <p class="note-preview" id="note-preview" role="status" hidden></p>
+            </div>
+            <div class="follow-actions" id="follow-actions">
+              <button class="previous" type="button" id="previous" aria-label="上一题" hidden><span aria-hidden="true">‹</span></button>
+              <button class="pill" type="button" id="follow-action">语音补充</button>
+              <button class="pill secondary" type="button" id="type-note" hidden>打字补充</button>
+              <button class="expand mic-button" type="button" id="footer-mic" aria-label="用语音回答本题" hidden><span class="expand-glyph" aria-hidden="true"><span class="mic-icon"><i></i></span></span></button>
+              <button class="expand mic-button" type="button" id="note-mic" aria-label="语音添加额外补充" hidden><span class="expand-glyph" aria-hidden="true"><span class="mic-icon"><i></i></span></span></button>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+    <form class="composer" id="composer" hidden>
+      <label for="compose-text" id="compose-label">描述身体情况</label>
+      <textarea id="compose-text" rows="2" enterkeyhint="send"></textarea>
+      <button class="send" id="compose-send" type="submit" aria-label="发送描述"><span aria-hidden="true">↑</span></button>
+    </form>
+    <span class="device indicator" aria-hidden="true"></span>
+  </main>
+
+  <dialog id="details" aria-labelledby="details-title">
+    <header class="sheet-head">
+      <h2 id="details-title"></h2>
+      <button class="close" type="button" id="close-details" aria-label="关闭详情">×</button>
+    </header>
+    <h3 class="detail-heading" id="details-source-label" hidden>原始描述</h3>
+    <p id="details-copy" class="sheet-copy"></p>
+    <h3 class="detail-heading" id="details-summary-label" hidden>整理后的记录</h3>
+    <ol id="details-facts" class="sheet-list"></ol>
+    <section id="details-note" hidden>
+      <h3 class="extra-heading">额外补充</h3>
+      <p class="sheet-copy" id="details-note-text"></p>
+    </section>
+    <button class="pill secondary sheet-action" type="button" id="edit-summary" hidden>修改描述</button>
+    <button class="pill secondary sheet-action" type="button" id="review-edit" hidden>修改回答</button>
+  </dialog>
+
+  <dialog id="edit" aria-labelledby="edit-title">
+    <header class="sheet-head">
+      <h2 id="edit-title"></h2>
+      <button class="close" type="button" id="close-edit" aria-label="关闭输入">×</button>
+    </header>
+    <form class="editor" id="editor">
+      <label id="input-label" for="entry"></label>
+      <button class="pill secondary" type="button" id="dictate" hidden>开始听写</button>
+      <p class="status" id="speech-status" role="status" hidden></p>
+      <textarea id="entry" rows="4"></textarea>
+      <button class="pill" id="save" type="submit">确认</button>
+    </form>
+  </dialog>
+
+  <script id="card-data" type="application/json">
+    {
+      "demoJourney": true,
+      "source": "午饭后开始肚子疼，持续了半个小时。吃完晚饭又疼了，肚子还有点胀。",
+      "summary": [
+        "餐后肚子疼",
+        "午饭后出现",
+        "持续了半个小时",
+        "吃完晚饭又疼了",
+        "肚子还有点胀"
+      ],
+      "steps": [
+        {
+          "question": "哪里疼？",
+          "options": [
+            {
+              "label": "上腹",
+              "answer": "疼痛位于上腹"
+            },
+            {
+              "label": "肚脐周围",
+              "answer": "疼痛位于肚脐周围"
+            },
+            {
+              "label": "下腹",
+              "answer": "疼痛位于下腹"
+            }
+          ]
+        },
+        {
+          "question": "有多疼？",
+          "options": [
+            {
+              "label": "轻微",
+              "answer": "疼痛轻微"
+            },
+            {
+              "label": "影响活动",
+              "answer": "疼痛影响活动"
+            },
+            {
+              "label": "难以忍受",
+              "answer": "疼痛难以忍受"
+            }
+          ]
+        },
+        {
+          "question": "现在还疼吗？",
+          "options": [
+            {
+              "label": "不疼了",
+              "answer": "现在已经不疼了"
+            },
+            {
+              "label": "好些了",
+              "answer": "疼痛有所缓解"
+            },
+            {
+              "label": "差不多",
+              "answer": "疼痛程度没有明显变化"
+            },
+            {
+              "label": "更疼了",
+              "answer": "现在更疼了"
+            }
+          ]
+        },
+        {
+          "question": "还有哪些不适？",
+          "multiple": true,
+          "options": [
+            {
+              "label": "发热",
+              "answer": "伴随发热"
+            },
+            {
+              "label": "呕吐",
+              "answer": "伴随呕吐"
+            },
+            {
+              "label": "腹泻",
+              "answer": "伴随腹泻"
+            },
+            {
+              "label": "都没有",
+              "answer": "未出现发热、呕吐或腹泻",
+              "exclusive": true
+            }
+          ]
+        }
+      ],
+      "highlights": [
+        "餐后",
+        "午饭后",
+        "半个小时"
+      ]
+    }
+  </script>
+  <script>
+    const get = (id) => document.getElementById(id);
+    const data = JSON.parse(get('card-data').textContent);
+    const details = get('details');
+    const editor = get('edit');
+    const entry = get('entry');
+    const dictate = get('dictate');
+    const speechStatus = get('speech-status');
+    const Speech = window.SpeechRecognition || window.webkitSpeechRecognition;
+    const canDictate = typeof Speech?.available === 'function' && 'processLocally' in Speech.prototype;
+    const keyboardHint = '也可直接输入，或使用手机键盘的听写。';
+    const guided = Array.isArray(data.steps);
+    const demo = data.demoJourney === true;
+    const configuredSteps = data.steps ?? [data];
+    let steps = configuredSteps;
+    let responses = makeResponses();
+    const question = get('question');
+    const progress = get('progress');
+    const choices = get('choices');
+    const action = get('follow-action');
+    const bodyFigure = get('body-figure');
+    const configuredKeywords = data.highlights ?? (data.highlight ? [data.highlight] : []);
+    const save = get('save');
+    const composer = get('composer');
+    const composeText = get('compose-text');
+    const composeSend = get('compose-send');
+    const phone = composer.closest('.phone');
+    let keywords = configuredKeywords;
+    let summary = data.summary;
+    let submitted = demo ? '' : data.source;
+    let phase = demo ? 'draft' : 'questions';
+    let summaryExpanded = false;
+    let stepIndex = 0;
+    let note = '';
+    let mode = '';
+    let recognition;
+    let voiceRequest = 0;
+    let dictationBusy = false;
+    let advancePending = false;
+
+    function makeResponses() {
+      return steps.map(() => ({ selected: [], answer: '', fromChoices: false, draft: '' }));
+    }
+
+    function showSource() {
+      get('source').textContent = submitted;
+      get('source').hidden = !submitted.trim();
+    }
+
+    const phaseCopy = {
+      draft: ['正在编辑', '写下哪里不舒服、从什么时候开始。', '等待发送', '发送后显示你的症状摘要。', '等待提问', '根据你发送的描述准备追问。', '描述身体情况'],
+      preparing: ['描述已发送', '已收到你的描述，正在整理。', '正在整理', '提取你已经提供的信息。', '正在准备', '下一步会显示第一个问题。', '正在整理描述'],
+      questions: ['逐题补充', '每次回答一题，也可以用语音补充。', '', '', '', '', '回答当前问题'],
+      done: ['补充完成', '已记录本轮回答，可以回看或补充。', '', '', '', '', '补充其他情况']
+    };
+
+    function renderJourney() {
+      if (!demo) return;
+      const waiting = phase === 'draft' || phase === 'preparing';
+      const [state, intro, leftTitle, leftCopy, rightTitle, rightCopy, field] = phaseCopy[phase];
+      phone.dataset.phase = phase;
+      get('journey-state').textContent = state;
+      get('journey-intro').textContent = intro;
+      get('journey-reset').hidden = waiting;
+      get('waiting-summary').hidden = !waiting;
+      get('waiting-follow').hidden = !waiting;
+      get('waiting-summary-title').textContent = leftTitle;
+      get('waiting-summary-copy').textContent = leftCopy;
+      get('waiting-follow-title').textContent = rightTitle;
+      get('waiting-follow-copy').textContent = rightCopy;
+      get('compose-label').textContent = field;
+      composeText.placeholder = phase === 'questions' ? '也可直接选择卡片选项' : '';
+      composeText.disabled = phase === 'preparing';
+      composeSend.setAttribute('aria-label', phase === 'draft' ? '发送描述' : (phase === 'done' ? '保存额外补充' : '发送回答'));
+      if (phase === 'questions') composeText.value = responses[stepIndex].draft;
+      if (phase === 'done') composeText.value = note;
+      updateComposeSend();
+    }
+
+    function updateComposeSend() {
+      composeSend.disabled = phase === 'preparing' || advancePending || !composeText.value.trim() || (phase === 'done' && composeText.value.trim() === note);
+    }
+
+    function resetJourney() {
+      if (advancePending || phase === 'preparing') return;
+      steps = configuredSteps;
+      responses = makeResponses();
+      submitted = '';
+      summary = data.summary;
+      keywords = configuredKeywords;
+      stepIndex = 0;
+      summaryExpanded = false;
+      note = '';
+      phase = 'draft';
+      composeText.value = data.source;
+      showSource();
+      refreshFacts();
+      showStep();
+    }
+
+    function sendDescription(text) {
+      submitted = text;
+      composeText.value = '';
+      phase = 'preparing';
+      showSource();
+      renderJourney();
+      const sample = text === data.source.trim();
+      steps = sample ? configuredSteps : [{ question: '现在感觉怎么样？', options: [
+        { label: '仍不舒服', answer: '目前仍感到不舒服' },
+        { label: '好些了', answer: '目前感觉有所好转' },
+        { label: '暂无不适', answer: '目前没有不适' }
+      ] }];
+      responses = makeResponses();
+      summary = sample ? data.summary : [text];
+      keywords = sample ? configuredKeywords : [];
+      setTimeout(() => {
+        phase = 'questions';
+        refreshFacts();
+        showStep(true);
+      }, 720);
+    }
+
+    composeText.oninput = () => {
+      if (phase === 'questions') responses[stepIndex].draft = composeText.value;
+      updateComposeSend();
+    };
+    composer.onsubmit = event => {
+      event.preventDefault();
+      if (composeSend.disabled) return;
+      const text = composeText.value.trim();
+      if (phase === 'draft') {
+        sendDescription(text);
+      } else if (phase === 'questions') {
+        responses[stepIndex].selected = [];
+        submitAnswer(text);
+      } else if (phase === 'done') {
+        note = text;
+        showStep();
+      }
+    };
+    get('journey-reset').onclick = resetJourney;
+
+    function drawTorso() {
+      const context = bodyFigure.getContext('2d');
+      if (!context) return;
+      context.scale(2, 2);
+      const outline = new Path2D('M25 2 C25 7 22 8 17 9 C8 10 4 14 3 21 L3 35 Q3 39 7 38 L11 37 Q12 51 16 63 Q20 79 14 98 Q9 115 12 129 Q33 132 54 129 Q57 115 52 98 Q46 79 50 63 Q54 51 55 37 L59 38 Q63 39 63 35 L63 21 C62 14 58 10 49 9 C44 8 41 7 41 2 Z');
+      context.fillStyle = '#f1ebff';
+      context.strokeStyle = '#b4a8ec';
+      context.lineWidth = 1.2;
+      context.lineJoin = 'round';
+      context.fill(outline);
+      context.stroke(outline);
+      const contours = new Path2D('M14 20 Q22 25 30 24 M36 24 Q44 25 52 20 M11 37 Q13 31 12 26 M55 37 Q53 31 54 26 M16 88 Q21 91 23 97 M50 88 Q45 91 43 97');
+      context.strokeStyle = '#d0c4f2';
+      context.lineCap = 'round';
+      context.stroke(contours);
+    }
+
+    if (steps[0].layout === 'abdomen') drawTorso();
+
+    function answers() {
+      return responses.map((response) => response.answer).filter(Boolean);
+    }
+
+    function allFacts() {
+      return [...new Set([...summary, ...answers()])];
+    }
+
+    function renderFacts(list, facts, highlights = []) {
+      const remaining = [...highlights];
+      const items = facts.map((fact) => {
+        const item = document.createElement('li');
+        const text = document.createElement('span');
+        const index = remaining.findIndex((keyword) => fact.includes(keyword));
+        if (index === -1) {
+          text.textContent = fact;
+        } else {
+          const [keyword] = remaining.splice(index, 1);
+          const start = fact.indexOf(keyword);
+          const mark = document.createElement('mark');
+          mark.className = 'fact-highlight';
+          mark.textContent = keyword;
+          text.append(fact.slice(0, start), mark, fact.slice(start + keyword.length));
+        }
+        item.append(text);
+        return item;
+      });
+      list.replaceChildren(...items);
+    }
+
+    function refreshFacts() {
+      const facts = allFacts();
+      const preview = guided && summary.length && !demo ? summary : facts;
+      const hasMore = preview.length > 3;
+      if (!hasMore) summaryExpanded = false;
+      const more = get('summary-more');
+      const confirmed = answers();
+      const featured = phase === 'done' ? confirmed[0] : confirmed.at(-1);
+      let compact = preview.slice(0, 4);
+      if (demo && featured) {
+        compact = [...new Set([...summary.slice(0, 2), featured, ...preview])].slice(0, 4);
+      }
+      renderFacts(get('facts'), summaryExpanded ? preview : compact, keywords);
+      get('summary-card').classList.toggle('is-expanded', summaryExpanded);
+      get('summary-body').classList.toggle('has-more', hasMore);
+      more.hidden = !hasMore;
+      more.setAttribute('aria-expanded', String(summaryExpanded));
+      more.setAttribute('aria-label', summaryExpanded ? '收起摘要' : '在卡片内展开摘要');
+      get('empty').hidden = preview.length > 0;
+    }
+
+    function updateSelection() {
+      const step = steps[stepIndex];
+      const { selected, answer, fromChoices } = responses[stepIndex];
+      Array.from(choices.children).forEach((button, index) => {
+        button.setAttribute('aria-pressed', String(selected.includes(index)));
+      });
+      action.disabled = Boolean(step.multiple && !selected.length && (!answer || fromChoices));
+    }
+
+    function submitAnswer(answer, fromChoices = false) {
+      Object.assign(responses[stepIndex], { answer, fromChoices, draft: '' });
+      if (guided) stepIndex++;
+      if (demo) phase = steps[stepIndex] ? 'questions' : 'done';
+      refreshFacts();
+      showStep(true);
+    }
+
+    function chooseOption(index) {
+      if (advancePending) return;
+      const step = steps[stepIndex];
+      const response = responses[stepIndex];
+      const option = step.options[index];
+      if (!step.multiple) {
+        response.selected = [index];
+        if (guided) {
+          advancePending = true;
+          updateSelection();
+          if (demo) updateComposeSend();
+          setTimeout(() => {
+            advancePending = false;
+            submitAnswer(option.answer, true);
+          }, 160);
+        } else {
+          submitAnswer(option.answer, true);
+        }
+        return;
+      }
+      if (response.selected.includes(index)) {
+        response.selected = response.selected.filter((selected) => selected !== index);
+      } else if (option.exclusive) {
+        response.selected = [index];
+      } else {
+        response.selected = [...response.selected.filter((selected) => !step.options[selected].exclusive), index];
+      }
+      updateSelection();
+    }
+
+    function showStep(moveFocus = false) {
+      const step = steps[stepIndex];
+      const options = step?.options ?? [];
+      const bodyMap = step?.layout === 'abdomen';
+      const complete = !step;
+      get('question-title').textContent = complete ? '已补充' : '可以补充';
+      get('question-badge').textContent = complete ? '✓' : '?';
+      const footerMic = guided && !complete && !bodyMap && !step.multiple && options.length > 0;
+      get('expand-question').hidden = complete || (guided && !footerMic);
+      get('question-mic').hidden = !guided || complete || footerMic;
+      get('footer-mic').hidden = !footerMic;
+      question.textContent = step?.question ?? '关键信息已记录';
+      progress.hidden = complete || steps.length === 1;
+      progress.classList.toggle('footer-progress', footerMic);
+      (footerMic ? get('follow-actions') : question.parentElement).append(progress);
+      progress.replaceChildren();
+      if (!progress.hidden) {
+        const label = document.createElement('span');
+        label.className = 'sr-only';
+        label.textContent = `第 ${stepIndex + 1} 题，共 ${steps.length} 题`;
+        progress.append(label, ...steps.map((_, index) => {
+          const dot = document.createElement('span');
+          dot.className = index === stepIndex ? 'progress-dot current' : 'progress-dot';
+          dot.setAttribute('aria-hidden', 'true');
+          return dot;
+        }));
+      }
+      choices.hidden = !options.length;
+      choices.classList.toggle('choices--four', options.length === 4);
+      choices.classList.toggle('choices--body-map', bodyMap);
+      get('follow-body').classList.toggle('is-body-map', bodyMap);
+      get('follow-actions').hidden = bodyMap;
+      bodyFigure.hidden = !bodyMap;
+      choices.replaceChildren(...options.map(({ label }, index) => {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'choice';
+        if (bodyMap) {
+          const marker = document.createElement('span');
+          marker.className = 'zone-marker';
+          marker.setAttribute('aria-hidden', 'true');
+          const zoneLabel = document.createElement('span');
+          zoneLabel.className = 'zone-label';
+          zoneLabel.textContent = label;
+          button.append(marker, zoneLabel);
+        } else {
+          button.textContent = label;
+        }
+        button.onclick = () => chooseOption(index);
+        return button;
+      }));
+      get('answer').textContent = step
+        ? (!guided && responses[stepIndex].answer ? `已记录：${responses[stepIndex].answer}` : '')
+        : '';
+      const review = get('review-answers');
+      review.hidden = !complete;
+      review.textContent = complete ? `查看 ${answers().length} 项回答 ↗` : '';
+      const preview = get('note-preview');
+      preview.hidden = !complete || !note;
+      preview.textContent = preview.hidden ? '' : `额外补充：${note}`;
+      get('type-note').hidden = !complete;
+      get('type-note').textContent = note ? '编辑补充' : '打字补充';
+      get('note-mic').hidden = !complete;
+      get('previous').hidden = stepIndex === 0 || complete;
+      action.hidden = complete || (guided && options.length > 0 && !step?.multiple);
+      if (step) {
+        action.textContent = step.multiple && options.length
+          ? (stepIndex === steps.length - 1 ? '完成' : '下一题')
+          : (guided ? '填写回答' : '语音补充');
+        updateSelection();
+      }
+      question.closest('.card-copy').scrollTop = 0;
+      renderJourney();
+      if (moveFocus) question.focus({ preventScroll: true });
+    }
+
+    get('previous').onclick = () => {
+      if (advancePending) return;
+      stepIndex--;
+      showStep(true);
+    };
+
+    action.onclick = () => {
+      const step = steps[stepIndex];
+      if (!step) return;
+      if (step.multiple && step.options.length) {
+        const { selected, answer, fromChoices } = responses[stepIndex];
+        if (selected.length) {
+          submitAnswer(selected.map((index) => step.options[index].answer).join('；'), true);
+        } else if (answer && !fromChoices) {
+          submitAnswer(answer);
+        }
+      } else {
+        showEditor('answer');
+      }
+    };
+
+    if (demo) {
+      phone.classList.add('journey');
+      get('journey-head').hidden = false;
+      composer.hidden = false;
+      resetJourney();
+    } else {
+      showSource();
+      refreshFacts();
+      showStep();
+    }
+
+    function showDetails(isSummary) {
+      if (advancePending) return;
+      const step = steps[stepIndex];
+      get('details-title').textContent = isSummary ? '健康记录详情' : (step ? '可以补充' : '已补充的回答');
+      const body = get('details-copy');
+      body.textContent = isSummary
+        ? submitted || (allFacts().length ? '' : get('empty').textContent)
+        : (step ? [step.question, responses[stepIndex].answer].filter(Boolean).join('\n') : '');
+      body.hidden = !body.textContent;
+      const recordedFacts = isSummary ? allFacts() : (step ? [] : answers());
+      get('details-source-label').hidden = !isSummary || !submitted.trim();
+      get('details-summary-label').hidden = !isSummary || !recordedFacts.length;
+      renderFacts(get('details-facts'), recordedFacts, isSummary ? keywords : []);
+      get('edit-summary').hidden = !isSummary;
+      get('details-note').hidden = !note || (!isSummary && Boolean(step));
+      get('details-note-text').textContent = note;
+      get('review-edit').hidden = isSummary || Boolean(step);
+      details.showModal();
+    }
+
+    get('expand-summary').onclick = () => showDetails(true);
+    get('summary-more').onclick = () => {
+      summaryExpanded = !summaryExpanded;
+      refreshFacts();
+    };
+    get('expand-question').onclick = () => showDetails(false);
+    get('review-answers').onclick = () => showDetails(false);
+    get('close-details').onclick = () => details.close();
+    get('review-edit').onclick = () => {
+      details.close();
+      stepIndex = steps.length - 1;
+      if (demo) phase = 'questions';
+      showStep(true);
+    };
+
+    function updateSave() {
+      save.disabled = dictationBusy || (mode !== 'summary' && !entry.value.trim());
+    }
+
+    function showEditor(nextMode, startVoice = false) {
+      if (advancePending) return;
+      mode = nextMode;
+      const editingSummary = mode === 'summary';
+      const addingNote = mode === 'note';
+      get('edit-title').textContent = editingSummary ? '修改描述' : (addingNote ? '额外补充' : '补充回答');
+      get('input-label').textContent = editingSummary ? '每行一条'
+        : (addingNote ? '还有什么想补充？' : steps[stepIndex].question);
+      save.textContent = editingSummary ? '确认修改' : (addingNote ? '保存补充' : '确认回答');
+      dictate.hidden = editingSummary || !canDictate;
+      dictate.disabled = false;
+      dictate.textContent = '开始听写';
+      speechStatus.hidden = !startVoice;
+      speechStatus.textContent = canDictate ? keyboardHint : `设备端听写暂不可用。${keyboardHint}`;
+      entry.value = editingSummary ? summary.join('\n') : (addingNote ? note : responses[stepIndex].answer);
+      entry.setCustomValidity('');
+      updateSave();
+      editor.showModal();
+      if (startVoice && canDictate) {
+        dictate.focus();
+        void toggleDictation();
+      } else {
+        entry.focus();
+      }
+    }
+
+    get('edit-summary').onclick = () => {
+      details.close();
+      showEditor('summary');
+    };
+    get('footer-mic').onclick = () => showEditor('answer', true);
+    get('question-mic').onclick = () => showEditor('answer', true);
+    get('type-note').onclick = () => {
+      if (demo) composeText.focus();
+      else showEditor('note');
+    };
+    get('note-mic').onclick = () => showEditor('note', true);
+    get('close-edit').onclick = closeEditor;
+    entry.oninput = () => {
+      entry.setCustomValidity('');
+      updateSave();
+    };
+
+    get('editor').onsubmit = (event) => {
+      event.preventDefault();
+      if (dictationBusy) return;
+      const text = entry.value.trim();
+      if (mode === 'summary') {
+        const rows = text.split(/\r?\n/).map((line) => line.trim()).filter(Boolean);
+        summary = rows;
+        refreshFacts();
+        closeEditor();
+      } else {
+        if (!text) {
+          entry.setCustomValidity('请先输入或听写你的补充。');
+          entry.reportValidity();
+          return;
+        }
+        closeEditor();
+        if (mode === 'note') {
+          note = text;
+          showStep();
+        } else {
+          responses[stepIndex].selected = [];
+          submitAnswer(text);
+        }
+      }
+    };
+
+    function closeEditor() {
+      voiceRequest++;
+      const active = recognition;
+      recognition = undefined;
+      dictationBusy = false;
+      dictate.classList.remove('is-listening');
+      active?.abort();
+      editor.close();
+    }
+
+    editor.addEventListener('cancel', (event) => {
+      event.preventDefault();
+      closeEditor();
+    });
+
+    function finishDictation(message) {
+      recognition = undefined;
+      dictationBusy = false;
+      dictate.textContent = '开始听写';
+      dictate.disabled = false;
+      dictate.classList.remove('is-listening');
+      speechStatus.textContent = message;
+      updateSave();
+    }
+
+    async function toggleDictation() {
+      if (recognition) {
+        dictate.disabled = true;
+        speechStatus.textContent = '正在生成文字…';
+        try {
+          recognition.stop();
+        } catch {
+          finishDictation(`听写未完成。${keyboardHint}`);
+        }
+        return;
+      }
+      if (!canDictate) return;
+      const request = ++voiceRequest;
+      dictationBusy = true;
+      dictate.disabled = true;
+      speechStatus.hidden = false;
+      speechStatus.textContent = '正在检查设备端听写…';
+      updateSave();
+      try {
+        const lang = 'zh-CN';
+        const status = await Speech.available({ langs: [lang], processLocally: true });
+        if (request !== voiceRequest || !editor.open) return;
+        if (status !== 'available') {
+          finishDictation(`设备端中文听写暂不可用。${keyboardHint}`);
+          return;
+        }
+        const session = new Speech();
+        let hasTranscript = false;
+        recognition = session;
+        session.lang = lang;
+        session.processLocally = true;
+        session.onstart = () => {
+          if (recognition !== session) return;
+          speechStatus.textContent = '正在听写…';
+          dictate.textContent = '结束听写';
+          dictate.disabled = false;
+          dictate.classList.add('is-listening');
+        };
+        session.onresult = (event) => {
+          if (recognition !== session || !editor.open) return;
+          const result = event.results[event.resultIndex][0].transcript.trim();
+          if (!result) return;
+          hasTranscript = true;
+          entry.value = [entry.value.trim(), result].filter(Boolean).join('\n');
+          entry.setCustomValidity('');
+        };
+        session.onerror = (event) => {
+          if (recognition !== session) return;
+          const reason = event.error === 'not-allowed' ? '麦克风未授权。' : '听写未完成。';
+          finishDictation(`${reason}${keyboardHint}`);
+        };
+        session.onend = () => {
+          if (recognition !== session) return;
+          finishDictation(hasTranscript ? '听写已填入，可修改后确认。' : `没有听清。${keyboardHint}`);
+        };
+        session.start();
+      } catch {
+        if (request !== voiceRequest || !editor.open) return;
+        finishDictation(`无法开始听写。${keyboardHint}`);
+      }
+    }
+
+    dictate.onclick = toggleDictation;
+  </script>
+</body>
+</html>

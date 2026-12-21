@@ -1,0 +1,391 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="AI 康仔交互设计作品集。从健康咨询、家庭档案到历史问诊回查。">
+  <title>AI 康仔 · 交互设计作品集</title>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="viewer.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#p01">跳到作品集</a>
+  <header class="toolbar">
+    <a class="toolbar-brand" href="#p01">AI 康仔 <span>交互设计作品集</span></a>
+    <div class="toolbar-actions">
+      <span id="reading-page" class="reading-page" aria-hidden="true">01 / 18</span>
+      <button id="show-index" type="button">目录</button>
+      <button id="print-deck" type="button" class="print-button">导出 PDF</button>
+    </div>
+  </header>
+
+  <dialog id="contents" aria-labelledby="contents-title">
+    <div class="dialog-head"><h2 id="contents-title">作品集目录</h2><button id="close-index" type="button">关闭</button></div>
+    <ol id="contents-list"></ol>
+  </dialog>
+
+  <main class="deck" aria-label="AI 康仔作品集">
+    <section class="slide cover dark" id="p01" aria-labelledby="title-01" data-topic="项目封面">
+      <header class="slide-head">
+        <p class="eyebrow">交互设计作品集 <span> / INTERACTION DESIGN</span></p>
+      </header>
+      <div class="cover-copy">
+        <h1>AI 康仔<span class="cover-dot">.</span></h1>
+        <h2 id="title-01">让每次健康咨询，<br>都有迹可循</h2>
+        <p>从一轮症状追问，到能分人管理、<br>随时回看的健康记录。</p>
+      </div>
+      <div class="cover-art">
+        <div class="orbit" aria-hidden="true"></div>
+        <img class="cover-consult phone-shot" src="素材/咨询-双卡.png" alt="康仔问诊首页，显示已提供信息和进一步追问双卡">
+        <img class="cover-archive phone-shot" src="素材/档案-妈妈.png" alt="家庭健康档案中的妈妈档案">
+        <img class="cover-mascot" src="素材/康仔-问候.png" alt="康仔向读者挥手">
+      </div>
+      <dl class="cover-meta">
+        <div><dt>资料时间</dt><dd>2026.11–12</dd></div>
+        <div><dt>项目阶段</dt><dd>交互原型</dd></div>
+        <div><dt>项目角色</dt><dd class="pending">待补充：个人职责</dd></div>
+      </dl>
+      <footer class="folio"><span>AI 康仔</span><span>01 / 18</span></footer>
+    </section>
+
+    <section class="slide" id="p02" aria-labelledby="title-02" data-topic="项目速览">
+      <header class="slide-head">
+        <p class="eyebrow">项目速览 <span> / OVERVIEW</span></p>
+        <h2 id="title-02">三段交互，把一次提问变成可回看的记录</h2>
+        <p class="dek">围绕为自己或家人整理健康信息的过程，拆解咨询、建档和回查。</p>
+      </header>
+      <div class="grid overview">
+        <div class="project-summary">
+          <dl class="summary-list">
+            <div><dt>目标用户</dt><dd>优先探索替父母准备复诊的成年子女。</dd></div>
+            <div><dt>可见产出</dt><dd>竞品分析，以及问诊双卡、档案预填、历史筛选等可操作原型。</dd></div>
+            <div><dt>个人负责范围</dt><dd class="pending">待补充：项目性质、个人分工与负责产出</dd></div>
+          </dl>
+        </div>
+        <ol class="highlight-list">
+          <li><span class="row-index">01</span><div><h3>问诊双卡</h3><p>把「已提供」和「需要补充」并排，补充后同步更新记录与回复。</p></div></li>
+          <li><span class="row-index">02</span><div><h3>按人建档</h3><p>先确认导入资料的归属，切换角色时同步切换指标和病历。</p></div></li>
+          <li><span class="row-index">03</span><div><h3>历史回查</h3><p>用咨询人、日期和关键词逐步收窄，再打开原始对话。</p></div></li>
+        </ol>
+      </div>
+      <footer class="folio"><span>AI 康仔 / 项目概览</span><span>02 / 18</span></footer>
+    </section>
+
+    <section class="slide lilac" id="p03" aria-labelledby="title-03" data-topic="问题背景">
+      <header class="slide-head">
+        <p class="eyebrow">问题背景 <span> / CONTEXT</span></p>
+        <h2 id="title-03">家人复诊前，难的是把前后信息接上</h2>
+        <p class="dek">设想一位成年子女在复诊前帮父亲准备资料。隔了一段时间，他得重建上次就医之后发生的事。</p>
+      </header>
+      <div class="context-scene">
+        <p class="minor">模拟情境</p>
+        <ol class="story-track">
+          <li><span>上次看过什么</span><h3>翻报告<br>和问诊记录</h3></li>
+          <li><span>这次哪里变了</span><h3>向父亲确认<br>近期变化</h3></li>
+          <li><span>见医生要说什么</span><h3>整理时间<br>和想问的问题</h3></li>
+        </ol>
+        <img src="素材/康仔-资料.png" alt="捧着资料的康仔">
+      </div>
+      <p class="source-line">情境依据｜11 月 15 日定位讨论稿 · 待补充：目标用户的真实整理过程</p>
+      <footer class="folio"><span>AI 康仔 / 研究</span><span>03 / 18</span></footer>
+    </section>
+
+    <section class="slide" id="p04" aria-labelledby="title-04" data-topic="调研设计">
+      <header class="slide-head">
+        <p class="eyebrow">调研设计 <span> / RESEARCH PLAN</span></p>
+        <h2 id="title-04">先拆现有流程，再观察用户如何整理资料</h2>
+        <p class="dek">研究问题是用户如何说明情况、核对信息，以及隔一段时间后怎样找回它。</p>
+      </header>
+      <div class="grid research">
+        <article>
+          <p class="minor">已完成 · 桌面研究</p>
+          <h3>现有产品怎样组织信息？</h3>
+          <dl class="method-list">
+            <div><dt>公开资料</dt><dd>V0.3 梳理六款产品，关注输入、追问、档案与服务衔接。</dd></div>
+            <div><dt>静态观察</dt><dd>用已有截图拆分咨询入口、提问与结果呈现。</dd></div>
+          </dl>
+        </article>
+        <article>
+          <p class="minor">计划 · 一手研究</p>
+          <h3>复诊前真正卡在哪里？</h3>
+          <dl class="method-list">
+            <div><dt>对象</dt><dd>近期替父母整理过复诊资料的成年子女。</dd></div>
+            <div><dt>方法</dt><dd>回顾最近一次复诊准备，观察参与者用脱敏材料完成查找和整理。</dd></div>
+          </dl>
+        </article>
+      </div>
+      <p class="source-line">资料范围｜V0.3 竞品分析与存档截图 · <span class="pending">待补充：招募范围、研究记录</span></p>
+      <footer class="folio"><span>AI 康仔 / 研究</span><span>04 / 18</span></footer>
+    </section>
+
+    <section class="slide lilac" id="p05" aria-labelledby="title-05" data-topic="关键发现">
+      <header class="slide-head">
+        <p class="eyebrow">关键发现 <span> / DESIGN INFERENCE</span></p>
+        <h2 id="title-05">下一轮追问需要一个可核对的起点</h2>
+      </header>
+      <div class="grid evidence">
+        <div class="evidence-copy">
+          <p class="minor">二手线索</p>
+          <p>竞品分析记录过用户反馈：重复解释健康背景、难以从历史对话找回信息。</p>
+          <p class="minor">设计推断</p>
+          <h3>让用户看见已经记下什么，再决定补什么。</h3>
+          <p class="support">这是由竞品线索推导出的假设。反馈涉及的版本与普遍程度待验证。</p>
+        </div>
+        <figure class="evidence-visual">
+          <img src="素材/咨询-双卡局部.png" alt="问诊原型的双卡局部，左边列出已提供信息，右边询问疼痛位置">
+          <figcaption>设计回应｜将已提供的信息与当前追问并排</figcaption>
+        </figure>
+      </div>
+      <p class="source-line">依据｜V0.3 阿福章节的公开评论线索 · <span class="pending">待补充：脱敏访谈或真实任务观察证据</span></p>
+      <footer class="folio"><span>AI 康仔 / 研究</span><span>05 / 18</span></footer>
+    </section>
+
+    <section class="slide warm" id="p06" aria-labelledby="title-06" data-topic="用户与场景">
+      <header class="slide-head">
+        <p class="eyebrow">用户与场景 <span> / TARGET SCENARIO</span></p>
+        <h2 id="title-06">代家人准备复诊，要同时记住人和变化</h2>
+      </header>
+      <div class="grid persona">
+        <div class="persona-visual">
+          <img src="素材/康仔-家人.png" alt="抱着小屋的康仔，代表家庭健康场景">
+          <p class="minor">优先研究对象 · 假设</p>
+          <h3>替父母准备复诊的成年子女</h3>
+        </div>
+        <dl class="persona-tasks">
+          <div><dt>什么时候</dt><dd>复诊前或症状再次出现时，需要把这次的变化和上次问过的事放在一起看。</dd></div>
+          <div><dt>手里有什么</dt><dd>报告、既往记录，以及刚向家人确认的情况。部分信息可能说不准。</dd></div>
+          <div><dt>需要完成什么</dt><dd>先确认资料对应哪位家人，再区分此前记录和本次变化。</dd></div>
+        </dl>
+      </div>
+      <p class="source-line">依据｜11 月 15 日定位讨论稿 · <span class="pending">待补充：经访谈核对的真实任务与材料</span></p>
+      <footer class="folio"><span>AI 康仔 / 研究</span><span>06 / 18</span></footer>
+    </section>
+
+    <section class="slide" id="p07" aria-labelledby="title-07" data-topic="体验痛点">
+      <header class="slide-head">
+        <p class="eyebrow">体验痛点 <span> / TASK JOURNEY</span></p>
+        <h2 id="title-07">记录一旦脱离咨询人和日期，就难以接续</h2>
+        <p class="dek">将复诊前准备拆成四个动作，重点验证回查发生在哪个环节。</p>
+      </header>
+      <ol class="journey">
+        <li><span class="row-index">01</span><h3>想起上次</h3><p>凭大致日期、症状或报告回忆此前咨询。</p></li>
+        <li class="journey-break"><span class="row-index">02 · 待验证断点</span><h3>定位旧记录</h3><p>相近标题难以区分，可能需要逐条点开确认。</p></li>
+        <li><span class="row-index">03</span><h3>核对新变化</h3><p>向家人确认现状，区分旧记录与新信息。</p></li>
+        <li><span class="row-index">04</span><h3>准备说明</h3><p>按时间组织要讲的经过及仍想问的问题。</p></li>
+      </ol>
+      <div class="opportunity"><p class="minor">设计机会</p><p>把人、时间和主题放进同一条查找路径，最终回到原始对话核对。</p></div>
+      <footer class="folio"><span>AI 康仔 / 研究 · 基于构想的行为流程</span><span>07 / 18</span></footer>
+    </section>
+
+    <section class="slide warm" id="p08" aria-labelledby="title-08" data-topic="竞品分析">
+      <header class="slide-head">
+        <p class="eyebrow">竞品分析 <span> / COMPARATIVE REVIEW</span></p>
+        <h2 id="title-08">从三种组织方式，找到可核对的咨询结构</h2>
+        <p class="dek">用工作区的存档截图，分别观察开始咨询、对话追问和结果组织。</p>
+      </header>
+      <div class="competitors">
+        <article>
+          <figure><img src="素材/竞品-晓医.png" alt="讯飞晓医咨询入口截图，含推荐问题和场景工具"></figure>
+          <div><p class="minor">开始咨询</p><h3>讯飞晓医</h3><p>示例问题和任务工具帮助用户从具体需求进入。</p></div>
+        </article>
+        <article>
+          <figure><img src="素材/竞品-阿福.png" alt="蚂蚁阿福存档问答截图，提问和回答沿聊天流呈现"></figure>
+          <div><p class="minor">对话追问</p><h3>蚂蚁阿福</h3><p>问题和回答沿对话排列，保留完整交流上下文。</p></div>
+        </article>
+        <article>
+          <figure><img src="素材/竞品-Ada.png" alt="Ada 评估结果截图，按模块组织评估内容"></figure>
+          <div><p class="minor">呈现结果</p><h3>Ada</h3><p>把评估结果分段呈现，用户可从概要继续看详情。</p></div>
+        </article>
+      </div>
+      <div class="opportunity compare-takeaway"><p class="minor">康仔的取舍</p><p>保留原始对话，在咨询过程中单独露出已收集的线索。</p></div>
+      <p class="source-line">依据｜竞品存档截图 · 版本待补 · 观察范围以所示画面为限</p>
+      <footer class="folio"><span>AI 康仔 / 研究</span><span>08 / 18</span></footer>
+    </section>
+
+    <section class="slide dark definition" id="p09" aria-labelledby="title-09" data-topic="设计定义">
+      <header class="slide-head">
+        <p class="eyebrow">设计定义 <span> / DESIGN CHALLENGE</span></p>
+        <h2 id="title-09">让咨询信息可核对、<br>归属清楚、事后可查</h2>
+        <p class="dek">把健康信息从对话中提取出来，按人组织，保留回看原文的入口。</p>
+      </header>
+      <div class="definition-targets">
+        <div><span class="minor">咨询时</span><h3>说过的内容看得见</h3></div>
+        <div><span class="minor">建档时</span><h3>资料跟着对象走</h3></div>
+        <div><span class="minor">回看时</span><h3>从线索找到原文</h3></div>
+      </div>
+      <p class="source-line">本版范围｜信息整理与回查原型。真实 AI、OCR 与复诊交接留待后续。</p>
+      <footer class="folio"><span>AI 康仔 / 定义</span><span>09 / 18</span></footer>
+    </section>
+
+    <section class="slide" id="p10" aria-labelledby="title-10" data-topic="设计策略">
+      <header class="slide-head">
+        <p class="eyebrow">设计策略 <span> / DESIGN LOGIC</span></p>
+        <h2 id="title-10">每个设计决定都对应一个可观察的问题</h2>
+        <p class="dek">把二手线索和情境假设译成设计原则，再落到可以逐项检验的界面。</p>
+      </header>
+      <table class="logic-table">
+        <thead><tr><th scope="col">资料线索</th><th scope="col">设计原则</th><th scope="col">原型决策</th></tr></thead>
+        <tbody>
+          <tr><td><span>咨询</span>背景可能需要重复说明</td><td>随时看见已收集的内容</td><td>已提供／进一步追问双卡，补充后同步更新</td></tr>
+          <tr><td><span>建档</span>代录时要辨认资料归属</td><td>先确认对象，再确认字段</td><td>导入后确认归属，预填进入可编辑草稿</td></tr>
+          <tr><td><span>回查</span>回忆线索不总是一个标题</td><td>允许从已知线索逐步缩小</td><td>叠加咨询人、日期与关键词，打开原始对话</td></tr>
+        </tbody>
+      </table>
+      <footer class="folio"><span>AI 康仔 / 定义</span><span>10 / 18</span></footer>
+    </section>
+
+    <section class="slide lilac" id="p11" aria-labelledby="title-11" data-topic="产品结构">
+      <header class="slide-head">
+        <p class="eyebrow">产品结构 <span> / TASK FLOWS</span></p>
+        <h2 id="title-11">咨询、建档、回查各自围绕一个任务展开</h2>
+        <p class="dek">三条独立原型路径依照用户需要完成的任务排列。</p>
+      </header>
+      <div class="flows">
+        <article><h3>把情况说清</h3><ol class="flow-steps"><li>描述情况</li><li>查看双卡</li><li>按需补充</li><li>核对更新</li></ol></article>
+        <article><h3>把资料放对</h3><ol class="flow-steps"><li>导入或手填</li><li>确认归属<span>导入路径</span></li><li>核对并补填</li><li>浏览成员档案</li></ol></article>
+        <article><h3>把旧记录找回</h3><ol class="flow-steps"><li>打开历史</li><li>组合筛选</li><li>回到原始对话</li><li>返回并保留筛选</li></ol></article>
+      </div>
+      <p class="source-line">演示范围｜三个原型各自运行，跨模块的数据衔接属于后续设计。</p>
+      <footer class="folio"><span>AI 康仔 / 方案</span><span>11 / 18</span></footer>
+    </section>
+
+    <section class="slide feature" id="p12" aria-labelledby="title-12" data-topic="问诊双卡">
+      <header class="slide-head">
+        <p class="eyebrow">核心功能一 · 问诊双卡 <span> / CONSULTATION</span></p>
+        <h2 id="title-12">一边补充，一边看清康仔记下了什么</h2>
+      </header>
+      <div class="grid feature-grid">
+        <div class="feature-copy">
+          <p class="feature-lead">用户说出大致不适后，需要知道已记录哪些信息、接下来要补什么。</p>
+          <dl class="step-notes">
+            <div><dt><span>01</span> 左侧展示已提供</dt><dd>把发送过的关键内容列出来，支持回看和修改补充项。</dd></div>
+            <div><dt><span>02</span> 右侧一次追问一项</dt><dd>可点选或打字补充，新增信息进入左卡并联动更新回复。</dd></div>
+          </dl>
+        </div>
+        <div class="screen-stage">
+          <figure><img class="phone-shot" src="素材/咨询-双卡.png" alt="提交主诉后用双卡查看已提供信息并补充疼痛位置"><figcaption>首轮追问</figcaption></figure>
+          <figure><img class="phone-shot" src="素材/咨询-追加追问.png" alt="加入文字补充后，双卡更新已提供信息并显示相应追加问题"><figcaption>补充触发新问题</figcaption></figure>
+        </div>
+      </div>
+      <footer class="folio"><span>AI 康仔 / 方案 · 本地规则演示</span><span>12 / 18</span></footer>
+    </section>
+
+    <section class="slide feature dark feature-family" id="p13" aria-labelledby="title-13" data-topic="家庭档案">
+      <header class="slide-head">
+        <p class="eyebrow">核心功能二 · 家庭档案 <span> / FAMILY PROFILES</span></p>
+        <h2 id="title-13">先核对归属，切换家人时档案也跟着切换</h2>
+      </header>
+      <div class="grid feature-grid">
+        <div class="screen-stage">
+          <figure><img class="phone-shot" src="素材/档案-本人.png" alt="家庭档案本人状态，显示本人的身高、体重和就医记录"><figcaption>本人档案</figcaption></figure>
+          <figure><img class="phone-shot" src="素材/档案-妈妈.png" alt="切换到妈妈后，页面主角、测量指标及就医记录随之变化"><figcaption>切换到妈妈</figcaption></figure>
+        </div>
+        <div class="feature-copy">
+          <p class="feature-lead">代家人录资料时，最先需要确认的是这份资料属于谁。</p>
+          <dl class="step-notes">
+            <div><dt><span>01</span> 导入先确认归属</dt><dd>显示归属和识别到的字段。用户确认后，资料进入分步核对的草稿。</dd></div>
+            <div><dt><span>02</span> 切人同步切换记录</dt><dd>以角色和姓名提示当前成员，指标、健康史与病历跟随档案一起切换。</dd></div>
+          </dl>
+        </div>
+      </div>
+      <footer class="folio"><span>AI 康仔 / 方案 · C 版原型以 TXT 导入演示</span><span>13 / 18</span></footer>
+    </section>
+
+    <section class="slide warm feature feature-history" id="p14" aria-labelledby="title-14" data-topic="历史回查">
+      <header class="slide-head">
+        <p class="eyebrow">核心功能三 · 历史回查 <span> / HISTORY RETRIEVAL</span></p>
+        <h2 id="title-14">从记得的线索，找到当时的原始对话</h2>
+      </header>
+      <div class="grid feature-grid">
+        <div class="screen-stage">
+          <figure><img class="phone-shot" src="素材/历史-日历.png" alt="妈妈的问诊记录中按有记录的日期筛选"><figcaption>定位日期</figcaption></figure>
+          <figure><img class="phone-shot" src="素材/历史-筛选.png" alt="妈妈、日期与头痛关键词组合后显示匹配的记录"><figcaption>组合查找</figcaption></figure>
+          <figure><img class="phone-shot" src="素材/历史-原始对话.png" alt="打开筛选结果对应的原始问答"><figcaption>回看原文</figcaption></figure>
+        </div>
+        <div class="feature-copy">
+          <p class="feature-lead">想找妈妈上次提到头痛的记录时，用户可能只记得其中一条线索。</p>
+          <dl class="step-notes">
+            <div><dt>用已知线索缩小范围</dt><dd>日历红点随咨询人变化，可继续用关键词筛选。</dd></div>
+            <div><dt>保留回查上下文</dt><dd>卡片跳转到原始对话，返回时保留已选筛选条件。</dd></div>
+          </dl>
+        </div>
+      </div>
+      <footer class="folio"><span>AI 康仔 / 方案 · 界面内为演示记录</span><span>14 / 18</span></footer>
+    </section>
+
+    <section class="slide" id="p15" aria-labelledby="title-15" data-topic="方案迭代">
+      <header class="slide-head">
+        <p class="eyebrow">方案迭代 <span> / DESIGN ITERATION</span></p>
+        <h2 id="title-15">从逐项填写，改为先认领资料再核对</h2>
+      </header>
+      <div class="iteration">
+        <article>
+          <figure><img src="素材/迭代-A人工填写.png" alt="A 方案从空白基础资料字段开始"></figure>
+          <div><p class="minor">A 方案 · 分步填写</p><h3>从空白字段开始</h3><p>按主题逐步填表，能覆盖没有现成资料的情况。</p></div>
+        </article>
+        <article>
+          <figure><img src="素材/迭代-C归属核对.png" alt="C 版导入后先显示文件字段和归属，再由用户确认"></figure>
+          <div><p class="minor">C 版深化 · 资料预填</p><h3>先确认资料归属</h3><p>已有资料可进入预填草稿。手动填写继续作为并列入口。</p></div>
+        </article>
+      </div>
+      <div class="opportunity iteration-takeaway"><p class="minor">修改理由</p><p>把已有资料变成可核对的起点，减少再次录入的工作，并在保存前确认归属。</p></div>
+      <p class="source-line">依据｜A 方案源图与 C 版原型 · <span class="pending">待补充：方案取舍的过程记录</span></p>
+      <footer class="folio"><span>AI 康仔 / 方案</span><span>15 / 18</span></footer>
+    </section>
+
+    <section class="slide lilac feature feature-visual" id="p16" aria-labelledby="title-16" data-topic="视觉表达">
+      <header class="slide-head">
+        <p class="eyebrow">视觉表达 <span> / VISUAL SYSTEM</span></p>
+        <h2 id="title-16">用颜色标动作，用角色提示当前对象</h2>
+      </header>
+      <div class="grid feature-grid">
+        <div class="feature-copy">
+          <p class="feature-lead">迎宾页用深紫建立识别。进入建档后，奶白承载表单，紫色聚焦主要行动。</p>
+          <dl class="step-notes">
+            <div><dt>让「继续」容易找到</dt><dd>紫色主按钮承接逐步填写，浅紫用于提示和分组。</dd></div>
+            <div><dt>让对象可辨认</dt><dd>康仔的角色造型与姓名成对出现，帮助识别正在核对谁的资料。</dd></div>
+          </dl>
+          <div class="palette" aria-label="档案原型用色"><span style="--swatch:#493396">#493396</span><span style="--swatch:#5645CC">#5645CC</span><span style="--swatch:#FFFBF5">#FFFBF5</span></div>
+        </div>
+        <div class="screen-stage">
+          <figure><img class="phone-shot" src="素材/视觉-欢迎页.png" alt="深紫欢迎页用康仔和高对比标题介绍问答入口"><figcaption>欢迎页</figcaption></figure>
+          <figure><img class="phone-shot" src="素材/档案-预填核对.png" alt="奶白建档页上使用紫色选择态、提示区和主要按钮"><figcaption>建档核对</figcaption></figure>
+        </div>
+      </div>
+      <footer class="folio"><span>AI 康仔 / 方案 · 欢迎方案与 C 版建档原型</span><span>16 / 18</span></footer>
+    </section>
+
+    <section class="slide" id="p17" aria-labelledby="title-17" data-topic="验证与结果">
+      <header class="slide-head">
+        <p class="eyebrow">验证与结果 <span> / VALIDATION PLAN</span></p>
+        <h2 id="title-17">用三项任务验证能否补全、切换和找回</h2>
+        <p class="dek">计划邀请有代家人整理资料经历的参与者，用同一套模拟材料试用三个原型。</p>
+      </header>
+      <table class="logic-table validation-table">
+        <thead><tr><th scope="col">测试任务</th><th scope="col">成功判据</th><th scope="col">观察信号</th></tr></thead>
+        <tbody>
+          <tr><td><span>问诊</span>补充并核对一条信息</td><td>能指出新信息在哪里，必要时可以修改</td><td>是否误把待补内容当作已确认</td></tr>
+          <tr><td><span>档案</span>确认资料归属并切换成员</td><td>能保存到正确对象，并说出档案归属</td><td>误选、返回修改或求助的位置</td></tr>
+          <tr><td><span>回查</span>找出指定家人的旧问诊</td><td>打开目标原始对话，返回后能继续查找</td><td>查找路径、错开记录与重复操作</td></tr>
+        </tbody>
+      </table>
+      <p class="source-line"><span class="pending">待补充：参与人数、任务记录、发现、修改及复测结果</span></p>
+      <footer class="folio"><span>AI 康仔 / 验证</span><span>17 / 18</span></footer>
+    </section>
+
+    <section class="slide dark closing" id="p18" aria-labelledby="title-18" data-topic="总结与反思">
+      <header class="slide-head">
+        <p class="eyebrow">总结与反思 <span> / REFLECTION</span></p>
+        <h2 id="title-18">接续咨询，<br>先从能核对的记录做起</h2>
+        <p class="dek">问诊双卡、分人档案和历史筛选，把三个关键操作做成了可点、可看、可回查的原型。</p>
+      </header>
+      <img class="closing-mascot" src="素材/康仔-家人.png" alt="代表家庭健康场景的康仔">
+      <dl class="closing-notes">
+        <div><dt>个人贡献</dt><dd class="pending">待补充：本人主导、合作与交付范围</dd></div>
+        <div><dt>下一步</dt><dd>先验证实际复诊准备的卡点，再决定是否把三段原型连成一条资料复用路径。</dd></div>
+      </dl>
+      <footer class="folio"><span>AI 康仔 / 反思</span><span>18 / 18</span></footer>
+    </section>
+  </main>
+</body>
+</html>

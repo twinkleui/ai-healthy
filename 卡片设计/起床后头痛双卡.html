@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#eeeee8">
+  <title>起床头痛 · 健康双卡</title>
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: #eeeee8;
+      color: #21332d;
+      font-family: "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    main {
+      display: grid;
+      grid-template-columns: repeat(2, 195px);
+      place-content: center;
+      gap: 16px;
+      min-height: 100vh;
+      min-height: 100svh;
+      padding: 22px 16px;
+    }
+
+    .card {
+      display: grid;
+      grid-template-rows: 47px minmax(0, 1fr);
+      inline-size: 195px;
+      height: 229px;
+      min-width: 0;
+      overflow: clip;
+      border: 1px solid var(--edge);
+      border-radius: 18px;
+      background: var(--surface);
+    }
+
+    .summary {
+      --edge: #cbd8cf;
+      --surface: #fafcf8;
+      --header: #244b40;
+      --header-ink: #f7fcf8;
+    }
+
+    .follow-up {
+      --edge: #e4d8bf;
+      --surface: #fffcf3;
+      --header: #f2d596;
+      --header-ink: #453417;
+    }
+
+    .card-title {
+      margin: 0;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding-inline: 16px;
+      background: var(--header);
+      color: var(--header-ink);
+      font-size: 13px;
+      font-weight: 600;
+      line-height: 20px;
+      letter-spacing: .04em;
+    }
+
+    .mark {
+      display: grid;
+      place-items: center;
+      width: 16px;
+      height: 16px;
+      border: 1px solid currentColor;
+    }
+
+    .mark-note { border-radius: 4px; }
+
+    .mark-note::before {
+      content: "";
+      width: 6px;
+      height: 3px;
+      border-block: 1px solid currentColor;
+    }
+
+    .mark-question { border-radius: 50%; }
+
+    .mark-question::before {
+      content: "?";
+      font: 600 11px/1 system-ui, sans-serif;
+    }
+
+    .card-content {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-width: 0;
+      min-height: 0;
+      padding: 18px 16px 16px;
+      overflow: auto;
+      overflow-wrap: anywhere;
+    }
+
+    .lead, .detail, .questions {
+      margin: 0;
+    }
+
+    .context {
+      display: block;
+      margin-bottom: 5px;
+      color: #486056;
+      font-size: 14px;
+      line-height: 22px;
+    }
+
+    .symptom {
+      display: block;
+      font-size: 34px;
+      font-weight: 650;
+      line-height: 1.2;
+      letter-spacing: -.06em;
+    }
+
+    .detail {
+      padding-top: 11px;
+      border-top: 1px solid var(--edge);
+      color: #486056;
+      font-size: 14px;
+      line-height: 22px;
+    }
+
+    .questions {
+      padding: 0;
+      list-style: none;
+      color: #362d20;
+      font-size: 16px;
+      font-weight: 500;
+      line-height: 1.5;
+    }
+
+    .questions li { text-wrap: balance; }
+
+    .questions li + li {
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid var(--edge);
+    }
+
+    @media (max-width: 437px) {
+      main { grid-template-columns: 195px; }
+    }
+  </style>
+</head>
+<body>
+  <main aria-label="健康双卡">
+    <section class="card summary" aria-labelledby="summary-heading">
+      <h2 class="card-title" id="summary-heading"><span class="mark mark-note" aria-hidden="true"></span>健康总结</h2>
+      <div class="card-content">
+        <p class="lead"><span class="context">今天起床时</span> <strong class="symptom">头很痛</strong></p>
+        <p class="detail">没怎么喝水</p>
+      </div>
+    </section>
+    <section class="card follow-up" aria-labelledby="follow-up-heading">
+      <h2 class="card-title" id="follow-up-heading"><span class="mark mark-question" aria-hidden="true"></span>后续追问</h2>
+      <div class="card-content">
+        <ul class="questions" role="list">
+          <li>头痛是突然变得很厉害的吗？</li>
+          <li>你现在还很痛吗？</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none" role="img" aria-labelledby="title">
+  <title id="title">查询病例</title>
+  <defs>
+    <clipPath id="page-clip">
+      <path d="M137 65h145c24 0 43 19 43 43v286c0 24-19 43-43 43H137c-24 0-43-19-43-43V108c0-24 19-43 43-43Z"/>
+    </clipPath>
+  </defs>
+  <!-- Change #4F4D91 to recolor the outline, plus, and text lines. -->
+  <path d="M137 65h145c24 0 43 19 43 43v286c0 24-19 43-43 43H137c-24 0-43-19-43-43V108c0-24 19-43 43-43Z" stroke="#4F4D91" stroke-width="15" stroke-linejoin="round"/>
+  <g clip-path="url(#page-clip)">
+    <!-- Change #76DDB1 to recolor the mint accent. -->
+    <path d="M91 337h92v114H91z" fill="#76DDB1"/>
+  </g>
+  <path d="M163 144v62M132 175h62" stroke="#4F4D91" stroke-width="15" stroke-linecap="round"/>
+  <path d="M132 246h88M132 292h64" stroke="#4F4D91" stroke-width="13" stroke-linecap="round"/>
+  <circle cx="340" cy="310" r="69" fill="#FFF" stroke="#4F4D91" stroke-width="15"/>
+  <path d="m390 360 48 48" stroke="#4F4D91" stroke-width="15" stroke-linecap="round"/>
+</svg>

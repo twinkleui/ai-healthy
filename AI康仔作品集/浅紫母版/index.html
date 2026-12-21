@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="AI 康仔浅紫排版母版，包含五个可编辑的作品集画布。">
+  <title>AI 康仔 · 浅紫排版母版</title>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="viewer.js"></script>
+</head>
+<body>
+  <header class="toolbar">
+    <a class="wordmark" href="#paired">AI 康仔 <span>浅紫排版母版</span></a>
+    <nav aria-label="母版目录">
+      <a href="#paired">双屏</a><a href="#cover">封面</a><a href="#evidence">证据</a><a href="#compare">对比</a><a href="#flow">流程</a>
+    </nav>
+    <button id="print" type="button">导出 PDF</button>
+  </header>
+
+  <main class="deck" aria-label="可编辑作品集母版">
+    <section class="canvas paired" id="paired" aria-labelledby="paired-title">
+      <div class="paired-copy">
+        <p class="brand"><img src="素材/康仔-问候.png" alt="">AI 康仔</p>
+        <h1 id="paired-title">历史问诊</h1>
+        <p class="lead">按咨询人、日期或关键词找到过往问诊，再回看对应的原始对话。</p>
+        <p class="short-note">记录卡片呈现主题和要点，点击箭头即可进入详情。</p>
+      </div>
+      <div class="paired-visual">
+        <figure class="screen">
+          <img src="素材/历史-列表.png" alt="历史问诊列表，显示筛选入口和不同咨询人的记录">
+          <figcaption><strong>历史问诊列表</strong><span>咨询人、日期和关键词可组合筛选。</span></figcaption>
+        </figure>
+        <figure class="screen">
+          <img src="素材/历史-日期筛选.png" alt="历史问诊日期弹层，标记有记录的日期">
+          <figcaption><strong>日期筛选</strong><span>日历红点标记有问诊记录的日期。</span></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="canvas cover" id="cover" aria-labelledby="cover-title">
+      <div class="cover-copy">
+        <p class="brand"><img src="素材/康仔-问候.png" alt="">交互设计作品集</p>
+        <h2 id="cover-title">AI 康仔</h2>
+        <p class="cover-promise">待补充：项目的一句话价值</p>
+        <p class="short-note">待补充：个人职责与项目周期</p>
+      </div>
+      <figure class="cover-visual">
+        <img src="素材/视觉-欢迎页.png" alt="AI 康仔欢迎页，以当前项目页面示范封面主图位置">
+      </figure>
+    </section>
+
+    <section class="canvas evidence" id="evidence" aria-labelledby="evidence-title">
+      <header class="page-heading">
+        <p class="label">研究发现</p>
+        <h2 id="evidence-title">待补充：一条推动设计的发现</h2>
+      </header>
+      <figure class="evidence-visual">
+        <div class="media-slot">待替换：访谈摘录、场景截图或观察记录</div>
+        <figcaption>待补充：证据来源与记录范围</figcaption>
+      </figure>
+      <div class="evidence-copy">
+        <h3>它怎样影响设计</h3>
+        <p class="lead">待补充：这条证据对应的具体问题，以及准备优先处理的环节。</p>
+      </div>
+    </section>
+
+    <section class="canvas compare" id="compare" aria-labelledby="compare-title">
+      <header class="page-heading">
+        <p class="label">方案对照</p>
+        <h2 id="compare-title">待补充：一个发生改变的设计决定</h2>
+      </header>
+      <div class="compare-visual">
+        <figure>
+          <div class="media-slot">待替换：原方案对应界面</div>
+          <figcaption><strong>原方案</strong><span>待补充：任务在哪里受阻</span></figcaption>
+        </figure>
+        <figure>
+          <div class="media-slot">待替换：调整后的同一步界面</div>
+          <figcaption><strong>调整后</strong><span>待补充：具体修改与取舍依据</span></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="canvas flow" id="flow" aria-labelledby="flow-title">
+      <header class="page-heading">
+        <p class="label">任务路径</p>
+        <h2 id="flow-title">待补充：这条路径让用户完成什么</h2>
+      </header>
+      <ol class="flow-steps">
+        <li><h3>进入场景</h3><p>待补充：触发时机或入口</p></li>
+        <li><h3>提供信息</h3><p>待补充：用户此时掌握什么</p></li>
+        <li><h3>关键交互</h3><p>待补充：怎样处理关键断点</p></li>
+        <li><h3>完成任务</h3><p>待补充：用户可确认的结果</p></li>
+      </ol>
+      <div class="flow-note">
+        <h3>要验证的问题</h3>
+        <p>待补充：观察哪一步，以及怎样判断任务完成</p>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

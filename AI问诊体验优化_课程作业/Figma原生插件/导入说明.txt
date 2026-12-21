@@ -1,0 +1,5 @@
+本插件将六个主画板及补充状态、基础组件库、视觉规范与视觉草案生成为原生Figma文字、组件实例和自动布局。
+只允许在独立空白设计文件运行，不覆盖已有设计。
+在桌面Figma中选择Actions > Import plugin from manifest，选择本目录manifest.json；再从Development运行“AI问诊体验优化｜原生低保真系统”。
+生成后在File菜单选择Save local copy保存.fig。
+当前仍在处理桌面端导入无响应问题，本插件未确认运行完成，不能将插件目录作为已完成的.fig源文件交付。
