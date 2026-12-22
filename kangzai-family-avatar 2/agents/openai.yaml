@@ -1,4 +1,0 @@
-interface:
-  display_name: "康仔家人 IP 照片定制"
-  short_description: "为家庭档案使用基础康仔，或经同意用家人穿搭配饰定制专属头像"
-  default_prompt: "使用 $kangzai-family-avatar 为家人定制康仔，先确认同意和档案归属，再核对穿搭配饰。"
